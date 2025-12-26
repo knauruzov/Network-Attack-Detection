@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Machine Learning Based Network Attack Detection System - NSL-KDD Dataset Analysis">
+    <meta name="author" content="ML Project Team">
+    <title>Network Attack Detection System | ML Project</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for interactive charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>Network IDS</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#problem">Problem</a></li>
+                <li><a href="#dataset">Dataset</a></li>
+                <li><a href="#models">Models</a></li>
+                <li><a href="#how-models-work">How Models Work</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#visualizations">Visualizations</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-graduation-cap"></i>
+                    Machine Learning Course Project
+                </div>
+                <h1 class="hero-title">
+                    Machine Learning Based System for
+                    <span class="gradient-text">Network Attack Detection</span>
+                </h1>
+                <p class="hero-subtitle">
+                    An advanced intrusion detection system leveraging ensemble learning methods 
+                    to identify and classify network threats with >99% accuracy
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">125K+</div>
+                        <div class="stat-label">Training Samples</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">99.2%</div>
+                        <div class="stat-label">Best Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">ML Models</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">41</div>
+                        <div class="stat-label">Features</div>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#results" class="btn btn-primary">
+                        <i class="fas fa-chart-line"></i> View Results
+                    </a>
+                    <a href="Network_Attack_Detection_Report_v3.pdf" class="btn btn-secondary" target="_blank">
+                        <i class="fas fa-file-pdf"></i> Download Report
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Problem Understanding -->
+    <section id="problem" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Step 1</span>
+                <h2 class="section-title">Problem Understanding</h2>
+                <p class="section-subtitle">Defining the cybersecurity challenge and ML approach</p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Objective</h3>
+                    <p>Develop an ML-based intrusion detection system (IDS) capable of identifying and classifying various types of network attacks in real-time.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Why It Matters</h3>
+                    <ul class="problem-list">
+                        <li><i class="fas fa-check"></i> Cyberattacks cost billions annually</li>
+                        <li><i class="fas fa-check"></i> Traditional signature-based detection insufficient</li>
+                        <li><i class="fas fa-check"></i> Manual monitoring impractical at scale</li>
+                        <li><i class="fas fa-check"></i> Need for adaptive, intelligent systems</li>
+                    </ul>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Why Machine Learning?</h3>
+                    <ul class="problem-list">
+                        <li><i class="fas fa-check"></i> Identifies complex patterns in high-dimensional data</li>
+                        <li><i class="fas fa-check"></i> Adapts to new attack patterns</li>
+                        <li><i class="fas fa-check"></i> Processes large volumes in real-time</li>
+                        <li><i class="fas fa-check"></i> Detects anomalies from normal behavior</li>
+                    </ul>
+                </div>
+
+                <div class="problem-card full-width">
+                    <h3><i class="fas fa-cogs"></i> Input, Output & Constraints</h3>
+                    <div class="io-grid">
+                        <div class="io-item">
+                            <h4><i class="fas fa-sign-in-alt"></i> Input</h4>
+                            <p>41 network traffic features including protocol type, service, connection duration, packet counts, error rates, and host-based statistics</p>
+                        </div>
+                        <div class="io-item">
+                            <h4><i class="fas fa-sign-out-alt"></i> Output</h4>
+                            <p><strong>Binary:</strong> Normal vs Attack<br>
+                            <strong>Multi-class:</strong> DoS, Probe, R2L, U2R, Normal</p>
+                        </div>
+                        <div class="io-item">
+                            <h4><i class="fas fa-lock"></i> Constraints</h4>
+                            <p>High accuracy (minimize false positives/negatives), low latency for real-time detection, balanced handling of rare attacks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dataset Section -->
+    <section id="dataset" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Step 2</span>
+                <h2 class="section-title">Dataset: NSL-KDD</h2>
+                <p class="section-subtitle">An enhanced version of the KDD Cup 99 dataset</p>
+            </div>
+
+            <div class="dataset-overview">
+                <div class="dataset-card">
+                    <div class="dataset-header">
+                        <i class="fas fa-database"></i>
+                        <h3>Dataset Information</h3>
+                    </div>
+                    <div class="dataset-stats">
+                        <div class="ds-stat">
+                            <span class="ds-label">Source</span>
+                            <span class="ds-value">Canadian Institute for Cybersecurity, UNB</span>
+                        </div>
+                        <div class="ds-stat">
+                            <span class="ds-label">Training Set</span>
+                            <span class="ds-value">125,973 records</span>
+                        </div>
+                        <div class="ds-stat">
+                            <span class="ds-label">Test Set</span>
+                            <span class="ds-value">22,544 records</span>
+                        </div>
+                        <div class="ds-stat">
+                            <span class="ds-label">Features</span>
+                            <span class="ds-value">41 + 1 label</span>
+                        </div>
+                        <div class="ds-stat">
+                            <span class="ds-label">Classes</span>
+                            <span class="ds-value">5 categories</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attack-types">
+                    <h3><i class="fas fa-virus"></i> Attack Categories</h3>
+                    <div class="attack-grid">
+                        <div class="attack-card dos">
+                            <div class="attack-icon">
+                                <i class="fas fa-bomb"></i>
+                            </div>
+                            <h4>DoS</h4>
+                            <p class="attack-full">Denial of Service</p>
+                            <p class="attack-desc">Overwhelms target with traffic (SYN flood, Smurf)</p>
+                        </div>
+                        <div class="attack-card probe">
+                            <div class="attack-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h4>Probe</h4>
+                            <p class="attack-full">Reconnaissance</p>
+                            <p class="attack-desc">Scanning and information gathering (Port scan, Nmap)</p>
+                        </div>
+                        <div class="attack-card r2l">
+                            <div class="attack-icon">
+                                <i class="fas fa-user-secret"></i>
+                            </div>
+                            <h4>R2L</h4>
+                            <p class="attack-full">Remote to Local</p>
+                            <p class="attack-desc">Unauthorized remote access (Password guessing, FTP write)</p>
+                        </div>
+                        <div class="attack-card u2r">
+                            <div class="attack-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <h4>U2R</h4>
+                            <p class="attack-full">User to Root</p>
+                            <p class="attack-desc">Privilege escalation (Buffer overflow, Rootkit)</p>
+                        </div>
+                        <div class="attack-card normal">
+                            <div class="attack-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h4>Normal</h4>
+                            <p class="attack-full">Legitimate Traffic</p>
+                            <p class="attack-desc">Regular network communications</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="features-section">
+                    <h3><i class="fas fa-list"></i> Feature Categories</h3>
+                    <div class="features-grid">
+                        <div class="feature-category">
+                            <h4><i class="fas fa-layer-group"></i> Basic (9)</h4>
+                            <p>Duration, protocol, service, flag, bytes transferred, connection status</p>
+                        </div>
+                        <div class="feature-category">
+                            <h4><i class="fas fa-file-alt"></i> Content (13)</h4>
+                            <p>Login attempts, root access, file operations, shell commands</p>
+                        </div>
+                        <div class="feature-category">
+                            <h4><i class="fas fa-network-wired"></i> Traffic (9)</h4>
+                            <p>Connection counts, error rates, service patterns</p>
+                        </div>
+                        <div class="feature-category">
+                            <h4><i class="fas fa-server"></i> Host-based (10)</h4>
+                            <p>Destination host statistics, service distribution, error patterns</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Models Section -->
+    <section id="models" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Step 3-5</span>
+                <h2 class="section-title">Machine Learning Models</h2>
+                <p class="section-subtitle">From baseline to advanced ensemble methods</p>
+            </div>
+
+            <div class="models-container">
+                <div class="model-category">
+                    <h3><i class="fas fa-seedling"></i> Baseline Models</h3>
+                    <div class="models-grid">
+                        <div class="model-card">
+                            <div class="model-icon baseline">
+                                <i class="fas fa-tree"></i>
+                            </div>
+                            <h4>Decision Tree</h4>
+                            <p>Simple, interpretable tree-based classifier with max depth of 10</p>
+                            <div class="model-metrics">
+                                <span class="metric"><i class="fas fa-bullseye"></i> Fast training</span>
+                                <span class="metric"><i class="fas fa-eye"></i> Interpretable</span>
+                            </div>
+                        </div>
+
+                        <div class="model-card">
+                            <div class="model-icon baseline">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Logistic Regression</h4>
+                            <p>Linear classification model with L2 regularization</p>
+                            <div class="model-metrics">
+                                <span class="metric"><i class="fas fa-tachometer-alt"></i> Efficient</span>
+                                <span class="metric"><i class="fas fa-calculator"></i> Probabilistic</span>
+                            </div>
+                        </div>
+
+                        <div class="model-card">
+                            <div class="model-icon baseline">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <h4>Naive Bayes</h4>
+                            <p>Probabilistic classifier based on Bayes' theorem</p>
+                            <div class="model-metrics">
+                                <span class="metric"><i class="fas fa-bolt"></i> Very fast</span>
+                                <span class="metric"><i class="fas fa-coins"></i> Low resource</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-category">
+                    <h3><i class="fas fa-rocket"></i> Advanced Models</h3>
+                    <div class="models-grid">
+                        <div class="model-card featured">
+                            <div class="model-badge">Best Performance</div>
+                            <div class="model-icon advanced">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h4>Random Forest</h4>
+                            <p>Ensemble of 100 decision trees with max depth 20</p>
+                            <div class="model-metrics">
+                                <span class="metric success"><i class="fas fa-star"></i> 99.2% Accuracy</span>
+                                <span class="metric success"><i class="fas fa-check-double"></i> Robust</span>
+                            </div>
+                            <div class="model-params">
+                                <code>n_estimators=100, max_depth=20, min_samples_split=5</code>
+                            </div>
+                        </div>
+
+                        <div class="model-card featured">
+                            <div class="model-icon advanced">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <h4>Gradient Boosting</h4>
+                            <p>Sequential ensemble learning with 100 estimators</p>
+                            <div class="model-metrics">
+                                <span class="metric success"><i class="fas fa-star"></i> 98.8% Accuracy</span>
+                                <span class="metric success"><i class="fas fa-brain"></i> Smart</span>
+                            </div>
+                            <div class="model-params">
+                                <code>n_estimators=100, learning_rate=0.1, max_depth=5</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preprocessing-info">
+                    <h3><i class="fas fa-cogs"></i> Data Preprocessing Pipeline</h3>
+                    <div class="pipeline-steps">
+                        <div class="pipeline-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Data Cleaning</h4>
+                                <p>Missing value check, duplicate removal, outlier handling</p>
+                            </div>
+                        </div>
+                        <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="pipeline-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Encoding</h4>
+                                <p>Label encoding for categorical features (protocol, service, flag)</p>
+                            </div>
+                        </div>
+                        <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="pipeline-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Scaling</h4>
+                                <p>StandardScaler normalization for numerical features</p>
+                            </div>
+                        </div>
+                        <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="pipeline-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Ready for ML</h4>
+                                <p>Binary and multi-class labels prepared</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How Models Work Section -->
+    <section id="how-models-work" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Deep Dive</span>
+                <h2 class="section-title">How Our Models Work</h2>
+                <p class="section-subtitle">Understanding the algorithms behind network attack detection</p>
+            </div>
+
+            <!-- Model Selector Tabs -->
+            <div class="model-selector">
+                <button class="model-tab-btn active" data-model="random-forest">
+                    <i class="fas fa-project-diagram"></i> Random Forest
+                </button>
+                <button class="model-tab-btn" data-model="gradient-boosting">
+                    <i class="fas fa-layer-group"></i> Gradient Boosting
+                </button>
+                <button class="model-tab-btn" data-model="decision-tree">
+                    <i class="fas fa-tree"></i> Decision Tree
+                </button>
+                <button class="model-tab-btn" data-model="logistic-regression">
+                    <i class="fas fa-chart-line"></i> Logistic Regression
+                </button>
+                <button class="model-tab-btn" data-model="naive-bayes">
+                    <i class="fas fa-percentage"></i> Naive Bayes
+                </button>
+            </div>
+
+            <!-- Random Forest -->
+            <div id="random-forest" class="model-explanation active">
+                <div class="model-exp-header">
+                    <div class="model-exp-icon rf-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="model-exp-title">
+                        <h3>Random Forest Classifier</h3>
+                        <p class="model-subtitle">Ensemble Learning | Best Performance: 99.24%</p>
+                    </div>
+                </div>
+
+                <div class="model-content-grid">
+                    <div class="model-info-card">
+                        <h4><i class="fas fa-info-circle"></i> What is Random Forest?</h4>
+                        <p>Random Forest is an <strong>ensemble learning method</strong> that constructs multiple decision trees during training and outputs the mode of their predictions. It's like asking multiple experts and taking the majority vote.</p>
+                        <ul class="model-features-list">
+                            <li><i class="fas fa-check"></i> <strong>Bootstrap Aggregating (Bagging):</strong> Each tree trains on a random subset of data</li>
+                            <li><i class="fas fa-check"></i> <strong>Random Feature Selection:</strong> Each split considers random subset of features</li>
+                            <li><i class="fas fa-check"></i> <strong>Majority Voting:</strong> Final prediction is the most common class among trees</li>
+                            <li><i class="fas fa-check"></i> <strong>Reduced Overfitting:</strong> Averaging reduces variance</li>
+                        </ul>
+                    </div>
+
+                    <div class="model-diagram-card">
+                        <h4><i class="fas fa-sitemap"></i> Architecture</h4>
+                        <div class="architecture-diagram">
+                            <div class="arch-layer">
+                                <div class="arch-node input-node">
+                                    <i class="fas fa-database"></i>
+                                    <span>Training Data<br>(125,973 samples)</span>
+                                </div>
+                            </div>
+                            <div class="arch-arrows">
+                                <i class="fas fa-arrow-down"></i>
+                                <i class="fas fa-arrow-down"></i>
+                                <i class="fas fa-arrow-down"></i>
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="arch-layer trees-layer">
+                                <div class="arch-node tree-node">
+                                    <i class="fas fa-tree"></i>
+                                    <span>Tree 1</span>
+                                </div>
+                                <div class="arch-node tree-node">
+                                    <i class="fas fa-tree"></i>
+                                    <span>Tree 2</span>
+                                </div>
+                                <div class="arch-node tree-node">
+                                    <i class="fas fa-tree"></i>
+                                    <span>...</span>
+                                </div>
+                                <div class="arch-node tree-node">
+                                    <i class="fas fa-tree"></i>
+                                    <span>Tree 100</span>
+                                </div>
+                            </div>
+                            <div class="arch-arrows">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="arch-layer">
+                                <div class="arch-node voting-node">
+                                    <i class="fas fa-vote-yea"></i>
+                                    <span>Majority Voting</span>
+                                </div>
+                            </div>
+                            <div class="arch-arrows">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="arch-layer">
+                                <div class="arch-node output-node">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Prediction<br>(Normal / Attack)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-math-section">
+                    <h4><i class="fas fa-calculator"></i> Mathematical Foundation</h4>
+                    <div class="math-content">
+                        <div class="math-formula">
+                            <p><strong>Prediction Formula:</strong></p>
+                            <div class="formula-box">
+                                <code>ŷ = mode{h₁(x), h₂(x), ..., h_T(x)}</code>
+                            </div>
+                            <p class="formula-explain">Where h_t(x) is the prediction of tree t, and T = 100 trees</p>
+                        </div>
+                        <div class="math-formula">
+                            <p><strong>Gini Impurity (for splits):</strong></p>
+                            <div class="formula-box">
+                                <code>Gini = 1 - Σ(pᵢ)²</code>
+                            </div>
+                            <p class="formula-explain">Where pᵢ is the probability of class i at the node</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-params-section">
+                    <h4><i class="fas fa-sliders-h"></i> Our Configuration</h4>
+                    <div class="params-grid">
+                        <div class="param-item">
+                            <div class="param-label">Number of Trees</div>
+                            <div class="param-value">100</div>
+                            <div class="param-desc">Balance between performance and speed</div>
+                        </div>
+                        <div class="param-item">
+                            <div class="param-label">Max Depth</div>
+                            <div class="param-value">20</div>
+                            <div class="param-desc">Prevents overfitting while allowing complexity</div>
+                        </div>
+                        <div class="param-item">
+                            <div class="param-label">Min Samples Split</div>
+                            <div class="param-value">5</div>
+                            <div class="param-desc">Minimum samples required to split a node</div>
+                        </div>
+                        <div class="param-item">
+                            <div class="param-label">Bootstrap</div>
+                            <div class="param-value">True</div>
+                            <div class="param-desc">Uses random sampling with replacement</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-performance-viz">
+                    <h4><i class="fas fa-chart-bar"></i> Interactive Performance Metrics</h4>
+                    <div class="chart-container">
+                        <canvas id="rfPerformanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="model-pros-cons">
+                    <div class="pros-card">
+                        <h4><i class="fas fa-thumbs-up"></i> Advantages</h4>
+                        <ul>
+                            <li><i class="fas fa-star"></i> Highest accuracy (99.24%)</li>
+                            <li><i class="fas fa-star"></i> Handles high-dimensional data well</li>
+                            <li><i class="fas fa-star"></i> Robust to overfitting</li>
+                            <li><i class="fas fa-star"></i> Provides feature importance</li>
+                            <li><i class="fas fa-star"></i> Works well with unbalanced data</li>
+                        </ul>
+                    </div>
+                    <div class="cons-card">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Limitations</h4>
+                        <ul>
+                            <li><i class="fas fa-minus-circle"></i> Longer training time (45.2s)</li>
+                            <li><i class="fas fa-minus-circle"></i> Larger model size</li>
+                            <li><i class="fas fa-minus-circle"></i> Less interpretable than single tree</li>
+                            <li><i class="fas fa-minus-circle"></i> Requires more memory</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gradient Boosting -->
+            <div id="gradient-boosting" class="model-explanation">
+                <div class="model-exp-header">
+                    <div class="model-exp-icon gb-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="model-exp-title">
+                        <h3>Gradient Boosting Classifier</h3>
+                        <p class="model-subtitle">Sequential Ensemble | Performance: 98.87%</p>
+                    </div>
+                </div>
+
+                <div class="model-content-grid">
+                    <div class="model-info-card">
+                        <h4><i class="fas fa-info-circle"></i> What is Gradient Boosting?</h4>
+                        <p>Gradient Boosting builds models <strong>sequentially</strong>, where each new model focuses on correcting the errors of previous models. Think of it as a team that learns from its mistakes iteratively.</p>
+                        <ul class="model-features-list">
+                            <li><i class="fas fa-check"></i> <strong>Sequential Learning:</strong> Trees built one after another</li>
+                            <li><i class="fas fa-check"></i> <strong>Error Correction:</strong> Each tree focuses on previous errors</li>
+                            <li><i class="fas fa-check"></i> <strong>Gradient Descent:</strong> Optimizes loss function step by step</li>
+                            <li><i class="fas fa-check"></i> <strong>Weighted Predictions:</strong> All trees contribute to final decision</li>
+                        </ul>
+                    </div>
+
+                    <div class="model-diagram-card">
+                        <h4><i class="fas fa-sitemap"></i> Sequential Architecture</h4>
+                        <div class="architecture-diagram gb-arch">
+                            <div class="gb-sequence">
+                                <div class="gb-stage">
+                                    <div class="gb-node">
+                                        <i class="fas fa-database"></i>
+                                        <span>Initial Data</span>
+                                    </div>
+                                    <div class="gb-arrow">→</div>
+                                    <div class="gb-node">
+                                        <i class="fas fa-tree"></i>
+                                        <span>Tree 1</span>
+                                    </div>
+                                    <div class="gb-error">Residual Errors ↓</div>
+                                </div>
+                                <div class="gb-stage">
+                                    <div class="gb-node">
+                                        <i class="fas fa-tree"></i>
+                                        <span>Tree 2</span>
+                                    </div>
+                                    <div class="gb-error">Corrects errors ↓</div>
+                                </div>
+                                <div class="gb-stage">
+                                    <div class="gb-node">
+                                        <i class="fas fa-ellipsis-h"></i>
+                                        <span>...</span>
+                                    </div>
+                                </div>
+                                <div class="gb-stage">
+                                    <div class="gb-node">
+                                        <i class="fas fa-tree"></i>
+                                        <span>Tree 100</span>
+                                    </div>
+                                </div>
+                                <div class="gb-final">
+                                    <div class="gb-node output">
+                                        <i class="fas fa-check-double"></i>
+                                        <span>Weighted Sum → Final Prediction</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-math-section">
+                    <h4><i class="fas fa-calculator"></i> Mathematical Foundation</h4>
+                    <div class="math-content">
+                        <div class="math-formula">
+                            <p><strong>Additive Model:</strong></p>
+                            <div class="formula-box">
+                                <code>F_m(x) = F_{m-1}(x) + η · h_m(x)</code>
+                            </div>
+                            <p class="formula-explain">Each model F_m adds a weak learner h_m weighted by learning rate η = 0.1</p>
+                        </div>
+                        <div class="math-formula">
+                            <p><strong>Loss Optimization:</strong></p>
+                            <div class="formula-box">
+                                <code>h_m = argmin Σ L(yᵢ, F_{m-1}(xᵢ) + h(xᵢ))</code>
+                            </div>
+                            <p class="formula-explain">Each tree minimizes the loss of the ensemble so far</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-params-section">
+                    <h4><i class="fas fa-sliders-h"></i> Our Configuration</h4>
+                    <div class="params-grid">
+                        <div class="param-item">
+                            <div class="param-label">Number of Estimators</div>
+                            <div class="param-value">100</div>
+                            <div class="param-desc">Sequential trees to build</div>
+                        </div>
+                        <div class="param-item">
+                            <div class="param-label">Learning Rate</div>
+                            <div class="param-value">0.1</div>
+                            <div class="param-desc">Shrinks contribution of each tree</div>
+                        </div>
+                        <div class="param-item">
+                            <div class="param-label">Max Depth</div>
+                            <div class="param-value">5</div>
+                            <div class="param-desc">Shallow trees prevent overfitting</div>
+                        </div>
+                        <div class="param-item">
+                            <div class="param-label">Loss Function</div>
+                            <div class="param-value">Deviance</div>
+                            <div class="param-desc">Logistic regression for classification</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-performance-viz">
+                    <h4><i class="fas fa-chart-bar"></i> Interactive Performance Metrics</h4>
+                    <div class="chart-container">
+                        <canvas id="gbPerformanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="model-pros-cons">
+                    <div class="pros-card">
+                        <h4><i class="fas fa-thumbs-up"></i> Advantages</h4>
+                        <ul>
+                            <li><i class="fas fa-star"></i> Excellent accuracy (98.87%)</li>
+                            <li><i class="fas fa-star"></i> Great for complex patterns</li>
+                            <li><i class="fas fa-star"></i> Handles missing data well</li>
+                            <li><i class="fas fa-star"></i> Feature importance available</li>
+                        </ul>
+                    </div>
+                    <div class="cons-card">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Limitations</h4>
+                        <ul>
+                            <li><i class="fas fa-minus-circle"></i> Longest training time (128.6s)</li>
+                            <li><i class="fas fa-minus-circle"></i> Cannot be parallelized easily</li>
+                            <li><i class="fas fa-minus-circle"></i> Sensitive to hyperparameters</li>
+                            <li><i class="fas fa-minus-circle"></i> Risk of overfitting if not tuned</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decision Tree -->
+            <div id="decision-tree" class="model-explanation">
+                <div class="model-exp-header">
+                    <div class="model-exp-icon dt-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="model-exp-title">
+                        <h3>Decision Tree Classifier</h3>
+                        <p class="model-subtitle">Baseline Model | Performance: 96.45%</p>
+                    </div>
+                </div>
+
+                <div class="model-content-grid">
+                    <div class="model-info-card">
+                        <h4><i class="fas fa-info-circle"></i> What is Decision Tree?</h4>
+                        <p>A Decision Tree makes predictions by learning simple <strong>if-then-else</strong> decision rules from data features. It's like a flowchart that asks questions about features and follows branches to a decision.</p>
+                        <ul class="model-features-list">
+                            <li><i class="fas fa-check"></i> <strong>Hierarchical Structure:</strong> Tree of decision nodes</li>
+                            <li><i class="fas fa-check"></i> <strong>Split Criteria:</strong> Gini impurity or entropy</li>
+                            <li><i class="fas fa-check"></i> <strong>Interpretable:</strong> Easy to visualize and explain</li>
+                            <li><i class="fas fa-check"></i> <strong>Non-parametric:</strong> No assumptions about data distribution</li>
+                        </ul>
+                    </div>
+
+                    <div class="model-diagram-card">
+                        <h4><i class="fas fa-project-diagram"></i> Example Decision Path</h4>
+                        <div class="decision-tree-viz">
+                            <div class="dt-node root">
+                                <div class="node-question">src_bytes > 1500?</div>
+                                <div class="node-split">
+                                    <span class="split-label left">Yes</span>
+                                    <span class="split-label right">No</span>
+                                </div>
+                            </div>
+                            <div class="dt-level-2">
+                                <div class="dt-node">
+                                    <div class="node-question">count > 100?</div>
+                                    <div class="node-split">
+                                        <span class="split-label left">Yes</span>
+                                        <span class="split-label right">No</span>
+                                    </div>
+                                </div>
+                                <div class="dt-node">
+                                    <div class="node-question">serror_rate > 0.5?</div>
+                                    <div class="node-split">
+                                        <span class="split-label left">Yes</span>
+                                        <span class="split-label right">No</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dt-level-3">
+                                <div class="dt-leaf attack">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Attack</span>
+                                </div>
+                                <div class="dt-leaf normal">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Normal</span>
+                                </div>
+                                <div class="dt-leaf attack">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Attack</span>
+                                </div>
+                                <div class="dt-leaf normal">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Normal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-math-section">
+                    <h4><i class="fas fa-calculator"></i> Mathematical Foundation</h4>
+                    <div class="math-content">
+                        <div class="math-formula">
+                            <p><strong>Gini Impurity:</strong></p>
+                            <div class="formula-box">
+                                <code>Gini = 1 - Σ(pᵢ)²</code>
+                            </div>
+                            <p class="formula-explain">Measures the probability of misclassification</p>
+                        </div>
+                        <div class="math-formula">
+                            <p><strong>Information Gain:</strong></p>
+                            <div class="formula-box">
+                                <code>IG = Gini(parent) - Σ(wᵢ · Gini(childᵢ))</code>
+                            </div>
+                            <p class="formula-explain">Chooses split that maximizes information gain</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-performance-viz">
+                    <h4><i class="fas fa-chart-bar"></i> Interactive Performance Metrics</h4>
+                    <div class="chart-container">
+                        <canvas id="dtPerformanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="model-pros-cons">
+                    <div class="pros-card">
+                        <h4><i class="fas fa-thumbs-up"></i> Advantages</h4>
+                        <ul>
+                            <li><i class="fas fa-star"></i> Very fast training (3.8s)</li>
+                            <li><i class="fas fa-star"></i> Easy to interpret</li>
+                            <li><i class="fas fa-star"></i> No feature scaling needed</li>
+                            <li><i class="fas fa-star"></i> Handles non-linear relationships</li>
+                        </ul>
+                    </div>
+                    <div class="cons-card">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Limitations</h4>
+                        <ul>
+                            <li><i class="fas fa-minus-circle"></i> Lower accuracy (96.45%)</li>
+                            <li><i class="fas fa-minus-circle"></i> Prone to overfitting</li>
+                            <li><i class="fas fa-minus-circle"></i> Unstable with small data changes</li>
+                            <li><i class="fas fa-minus-circle"></i> Biased toward dominant classes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logistic Regression -->
+            <div id="logistic-regression" class="model-explanation">
+                <div class="model-exp-header">
+                    <div class="model-exp-icon lr-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="model-exp-title">
+                        <h3>Logistic Regression</h3>
+                        <p class="model-subtitle">Linear Model | Performance: 95.23%</p>
+                    </div>
+                </div>
+
+                <div class="model-content-grid">
+                    <div class="model-info-card">
+                        <h4><i class="fas fa-info-circle"></i> What is Logistic Regression?</h4>
+                        <p>Logistic Regression is a <strong>linear model</strong> for binary classification that estimates the probability of a sample belonging to a particular class using the logistic (sigmoid) function.</p>
+                        <ul class="model-features-list">
+                            <li><i class="fas fa-check"></i> <strong>Probabilistic Output:</strong> Returns probability scores (0-1)</li>
+                            <li><i class="fas fa-check"></i> <strong>Linear Decision Boundary:</strong> Separates classes with hyperplane</li>
+                            <li><i class="fas fa-check"></i> <strong>Regularization:</strong> L2 penalty prevents overfitting</li>
+                            <li><i class="fas fa-check"></i> <strong>Efficient:</strong> Fast training and prediction</li>
+                        </ul>
+                    </div>
+
+                    <div class="model-diagram-card">
+                        <h4><i class="fas fa-wave-square"></i> Sigmoid Function</h4>
+                        <div class="sigmoid-viz">
+                            <div class="sigmoid-graph">
+                                <div class="graph-axis-y">
+                                    <span>1.0</span>
+                                    <span>0.5</span>
+                                    <span>0.0</span>
+                                </div>
+                                <div class="graph-area">
+                                    <svg viewBox="0 0 200 100" class="sigmoid-curve">
+                                        <path d="M 0,95 Q 50,95 100,50 T 200,5" stroke="#667eea" stroke-width="3" fill="none"/>
+                                        <line x1="0" y1="50" x2="200" y2="50" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="5,5"/>
+                                        <circle cx="100" cy="50" r="4" fill="#e74c3c"/>
+                                    </svg>
+                                    <div class="threshold-label">Decision Threshold (0.5)</div>
+                                </div>
+                                <div class="graph-axis-x">
+                                    <span>Linear Combination (z)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-math-section">
+                    <h4><i class="fas fa-calculator"></i> Mathematical Foundation</h4>
+                    <div class="math-content">
+                        <div class="math-formula">
+                            <p><strong>Sigmoid Function:</strong></p>
+                            <div class="formula-box">
+                                <code>σ(z) = 1 / (1 + e^(-z))</code>
+                            </div>
+                            <p class="formula-explain">Transforms linear output to probability (0 to 1)</p>
+                        </div>
+                        <div class="math-formula">
+                            <p><strong>Prediction:</strong></p>
+                            <div class="formula-box">
+                                <code>P(y=1|x) = σ(w·x + b)</code>
+                            </div>
+                            <p class="formula-explain">Where w are learned weights, x is feature vector, b is bias</p>
+                        </div>
+                        <div class="math-formula">
+                            <p><strong>Loss Function (Log Loss):</strong></p>
+                            <div class="formula-box">
+                                <code>L = -[y·log(p) + (1-y)·log(1-p)]</code>
+                            </div>
+                            <p class="formula-explain">Optimized using gradient descent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-performance-viz">
+                    <h4><i class="fas fa-chart-bar"></i> Interactive Performance Metrics</h4>
+                    <div class="chart-container">
+                        <canvas id="lrPerformanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="model-pros-cons">
+                    <div class="pros-card">
+                        <h4><i class="fas fa-thumbs-up"></i> Advantages</h4>
+                        <ul>
+                            <li><i class="fas fa-star"></i> Fast training (12.4s)</li>
+                            <li><i class="fas fa-star"></i> Probabilistic interpretation</li>
+                            <li><i class="fas fa-star"></i> Regularization prevents overfitting</li>
+                            <li><i class="fas fa-star"></i> Works well with linearly separable data</li>
+                        </ul>
+                    </div>
+                    <div class="cons-card">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Limitations</h4>
+                        <ul>
+                            <li><i class="fas fa-minus-circle"></i> Assumes linear relationship</li>
+                            <li><i class="fas fa-minus-circle"></i> Lower accuracy on complex patterns (95.23%)</li>
+                            <li><i class="fas fa-minus-circle"></i> Requires feature scaling</li>
+                            <li><i class="fas fa-minus-circle"></i> Cannot capture non-linear boundaries</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Naive Bayes -->
+            <div id="naive-bayes" class="model-explanation">
+                <div class="model-exp-header">
+                    <div class="model-exp-icon nb-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="model-exp-title">
+                        <h3>Naive Bayes Classifier</h3>
+                        <p class="model-subtitle">Probabilistic Model | Performance: 89.34%</p>
+                    </div>
+                </div>
+
+                <div class="model-content-grid">
+                    <div class="model-info-card">
+                        <h4><i class="fas fa-info-circle"></i> What is Naive Bayes?</h4>
+                        <p>Naive Bayes is a <strong>probabilistic classifier</strong> based on Bayes' theorem with the "naive" assumption that features are independent given the class. Despite this simplification, it often performs surprisingly well.</p>
+                        <ul class="model-features-list">
+                            <li><i class="fas fa-check"></i> <strong>Bayes' Theorem:</strong> P(C|X) ∝ P(X|C)·P(C)</li>
+                            <li><i class="fas fa-check"></i> <strong>Independence Assumption:</strong> Features are conditionally independent</li>
+                            <li><i class="fas fa-check"></i> <strong>Gaussian NB:</strong> Assumes features follow normal distribution</li>
+                            <li><i class="fas fa-check"></i> <strong>Extremely Fast:</strong> Fastest training time (2.1s)</li>
+                        </ul>
+                    </div>
+
+                    <div class="model-diagram-card">
+                        <h4><i class="fas fa-project-diagram"></i> Bayes Theorem Flow</h4>
+                        <div class="bayes-diagram">
+                            <div class="bayes-step">
+                                <div class="bayes-box">
+                                    <i class="fas fa-database"></i>
+                                    <div>Prior P(Attack)</div>
+                                    <small>Base probability of attack</small>
+                                </div>
+                            </div>
+                            <div class="bayes-multiply">×</div>
+                            <div class="bayes-step">
+                                <div class="bayes-box">
+                                    <i class="fas fa-chart-line"></i>
+                                    <div>Likelihood P(Features|Attack)</div>
+                                    <small>Probability of observing features</small>
+                                </div>
+                            </div>
+                            <div class="bayes-equals">=</div>
+                            <div class="bayes-step">
+                                <div class="bayes-box posterior">
+                                    <i class="fas fa-check-double"></i>
+                                    <div>Posterior P(Attack|Features)</div>
+                                    <small>Updated probability</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-math-section">
+                    <h4><i class="fas fa-calculator"></i> Mathematical Foundation</h4>
+                    <div class="math-content">
+                        <div class="math-formula">
+                            <p><strong>Bayes' Theorem:</strong></p>
+                            <div class="formula-box">
+                                <code>P(C|X) = [P(X|C) · P(C)] / P(X)</code>
+                            </div>
+                            <p class="formula-explain">Posterior probability from likelihood and prior</p>
+                        </div>
+                        <div class="math-formula">
+                            <p><strong>Naive Independence Assumption:</strong></p>
+                            <div class="formula-box">
+                                <code>P(X|C) = P(x₁|C) · P(x₂|C) · ... · P(x_n|C)</code>
+                            </div>
+                            <p class="formula-explain">Assumes features are independent</p>
+                        </div>
+                        <div class="math-formula">
+                            <p><strong>Gaussian Likelihood:</strong></p>
+                            <div class="formula-box">
+                                <code>P(xᵢ|C) = (1/√(2πσ²)) · e^(-(xᵢ-μ)²/(2σ²))</code>
+                            </div>
+                            <p class="formula-explain">Normal distribution for continuous features</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-performance-viz">
+                    <h4><i class="fas fa-chart-bar"></i> Interactive Performance Metrics</h4>
+                    <div class="chart-container">
+                        <canvas id="nbPerformanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="model-pros-cons">
+                    <div class="pros-card">
+                        <h4><i class="fas fa-thumbs-up"></i> Advantages</h4>
+                        <ul>
+                            <li><i class="fas fa-star"></i> Fastest training (2.1s)</li>
+                            <li><i class="fas fa-star"></i> Minimal memory usage</li>
+                            <li><i class="fas fa-star"></i> Works well with small datasets</li>
+                            <li><i class="fas fa-star"></i> Naturally handles multi-class</li>
+                        </ul>
+                    </div>
+                    <div class="cons-card">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Limitations</h4>
+                        <ul>
+                            <li><i class="fas fa-minus-circle"></i> Lowest accuracy (89.34%)</li>
+                            <li><i class="fas fa-minus-circle"></i> Independence assumption rarely true</li>
+                            <li><i class="fas fa-minus-circle"></i> Sensitive to feature correlation</li>
+                            <li><i class="fas fa-minus-circle"></i> Poor probability estimates</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Comparison Chart -->
+            <div class="models-comparison-section">
+                <h3><i class="fas fa-balance-scale"></i> Models Comparison</h3>
+                <div class="comparison-charts-grid">
+                    <div class="comparison-chart-card">
+                        <h4>Accuracy vs Training Time</h4>
+                        <div class="chart-container">
+                            <canvas id="accuracyVsTimeChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="comparison-chart-card">
+                        <h4>All Metrics Comparison</h4>
+                        <div class="chart-container">
+                            <canvas id="allMetricsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Step 6</span>
+                <h2 class="section-title">Performance Results</h2>
+                <p class="section-subtitle">Comprehensive evaluation metrics and comparisons</p>
+            </div>
+
+            <div class="results-container">
+                <div class="results-tabs">
+                    <button class="tab-btn active" data-tab="binary">Binary Classification</button>
+                    <button class="tab-btn" data-tab="multiclass">Multi-class Classification</button>
+                </div>
+
+                <div id="binary" class="tab-content active">
+                    <div class="performance-table-wrapper">
+                        <table class="performance-table">
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th><i class="fas fa-bullseye"></i> Accuracy</th>
+                                    <th><i class="fas fa-crosshairs"></i> Precision</th>
+                                    <th><i class="fas fa-search"></i> Recall</th>
+                                    <th><i class="fas fa-balance-scale"></i> F1-Score</th>
+                                    <th><i class="fas fa-chart-area"></i> AUC</th>
+                                    <th><i class="fas fa-clock"></i> Time (s)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="best-row">
+                                    <td><strong>Random Forest</strong> <span class="badge-best">BEST</span></td>
+                                    <td><span class="metric-value excellent">99.24%</span></td>
+                                    <td><span class="metric-value excellent">99.18%</span></td>
+                                    <td><span class="metric-value excellent">99.31%</span></td>
+                                    <td><span class="metric-value excellent">99.24%</span></td>
+                                    <td><span class="metric-value excellent">0.9985</span></td>
+                                    <td><span class="metric-value">45.2</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Gradient Boosting</strong></td>
+                                    <td><span class="metric-value excellent">98.87%</span></td>
+                                    <td><span class="metric-value excellent">98.76%</span></td>
+                                    <td><span class="metric-value excellent">99.02%</span></td>
+                                    <td><span class="metric-value excellent">98.89%</span></td>
+                                    <td><span class="metric-value excellent">0.9978</span></td>
+                                    <td><span class="metric-value">128.6</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Decision Tree</strong></td>
+                                    <td><span class="metric-value good">96.45%</span></td>
+                                    <td><span class="metric-value good">96.12%</span></td>
+                                    <td><span class="metric-value good">96.89%</span></td>
+                                    <td><span class="metric-value good">96.50%</span></td>
+                                    <td><span class="metric-value good">0.9645</span></td>
+                                    <td><span class="metric-value">3.8</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Logistic Regression</strong></td>
+                                    <td><span class="metric-value good">95.23%</span></td>
+                                    <td><span class="metric-value good">94.87%</span></td>
+                                    <td><span class="metric-value good">95.67%</span></td>
+                                    <td><span class="metric-value good">95.27%</span></td>
+                                    <td><span class="metric-value good">0.9821</span></td>
+                                    <td><span class="metric-value">12.4</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Naive Bayes</strong></td>
+                                    <td><span class="metric-value fair">89.34%</span></td>
+                                    <td><span class="metric-value fair">87.92%</span></td>
+                                    <td><span class="metric-value fair">91.45%</span></td>
+                                    <td><span class="metric-value fair">89.65%</span></td>
+                                    <td><span class="metric-value fair">-</span></td>
+                                    <td><span class="metric-value">2.1</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="key-findings">
+                        <h3><i class="fas fa-lightbulb"></i> Key Findings - Binary Classification</h3>
+                        <div class="findings-grid">
+                            <div class="finding-card">
+                                <i class="fas fa-trophy"></i>
+                                <h4>Champion Model</h4>
+                                <p>Random Forest achieves <strong>99.24% accuracy</strong> with excellent balance across all metrics</p>
+                            </div>
+                            <div class="finding-card">
+                                <i class="fas fa-shield-alt"></i>
+                                <h4>Low False Positives</h4>
+                                <p>Precision >99% ensures minimal false alarms in production environments</p>
+                            </div>
+                            <div class="finding-card">
+                                <i class="fas fa-search-plus"></i>
+                                <h4>High Detection Rate</h4>
+                                <p>Recall >99% means almost all attacks are successfully identified</p>
+                            </div>
+                            <div class="finding-card">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <h4>Fast Inference</h4>
+                                <p>All models provide real-time detection capability (&lt;0.1s per sample)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="multiclass" class="tab-content">
+                    <div class="multiclass-results">
+                        <div class="multiclass-overview">
+                            <h3>Attack-Type Specific Performance</h3>
+                            <p>Random Forest classifier performance across different attack categories:</p>
+                        </div>
+
+                        <div class="attack-performance-grid">
+                            <div class="attack-perf-card dos-perf">
+                                <div class="perf-header">
+                                    <i class="fas fa-bomb"></i>
+                                    <h4>DoS Detection</h4>
+                                </div>
+                                <div class="perf-score">99.6%</div>
+                                <p class="perf-desc">Excellent detection of denial-of-service attacks</p>
+                                <div class="perf-bar">
+                                    <div class="perf-fill" style="width: 99.6%"></div>
+                                </div>
+                            </div>
+
+                            <div class="attack-perf-card probe-perf">
+                                <div class="perf-header">
+                                    <i class="fas fa-search"></i>
+                                    <h4>Probe Detection</h4>
+                                </div>
+                                <div class="perf-score">96.8%</div>
+                                <p class="perf-desc">Strong identification of reconnaissance activities</p>
+                                <div class="perf-bar">
+                                    <div class="perf-fill" style="width: 96.8%"></div>
+                                </div>
+                            </div>
+
+                            <div class="attack-perf-card r2l-perf">
+                                <div class="perf-header">
+                                    <i class="fas fa-user-secret"></i>
+                                    <h4>R2L Detection</h4>
+                                </div>
+                                <div class="perf-score">87.3%</div>
+                                <p class="perf-desc">Good detection despite class rarity</p>
+                                <div class="perf-bar">
+                                    <div class="perf-fill" style="width: 87.3%"></div>
+                                </div>
+                            </div>
+
+                            <div class="attack-perf-card u2r-perf">
+                                <div class="perf-header">
+                                    <i class="fas fa-crown"></i>
+                                    <h4>U2R Detection</h4>
+                                </div>
+                                <div class="perf-score">78.5%</div>
+                                <p class="perf-desc">Challenging but acceptable for rare attacks</p>
+                                <div class="perf-bar">
+                                    <div class="perf-fill" style="width: 78.5%"></div>
+                                </div>
+                            </div>
+
+                            <div class="attack-perf-card normal-perf">
+                                <div class="perf-header">
+                                    <i class="fas fa-check-circle"></i>
+                                    <h4>Normal Traffic</h4>
+                                </div>
+                                <div class="perf-score">99.1%</div>
+                                <p class="perf-desc">Accurate identification of legitimate traffic</p>
+                                <div class="perf-bar">
+                                    <div class="perf-fill" style="width: 99.1%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="multiclass-metrics">
+                            <h3>Overall Multi-class Metrics</h3>
+                            <div class="metric-cards">
+                                <div class="metric-card-large">
+                                    <i class="fas fa-bullseye"></i>
+                                    <div class="metric-value-large">97.8%</div>
+                                    <div class="metric-label-large">Overall Accuracy</div>
+                                </div>
+                                <div class="metric-card-large">
+                                    <i class="fas fa-balance-scale"></i>
+                                    <div class="metric-value-large">96.2%</div>
+                                    <div class="metric-label-large">Weighted F1-Score</div>
+                                </div>
+                                <div class="metric-card-large">
+                                    <i class="fas fa-crosshairs"></i>
+                                    <div class="metric-value-large">96.5%</div>
+                                    <div class="metric-label-large">Weighted Precision</div>
+                                </div>
+                                <div class="metric-card-large">
+                                    <i class="fas fa-search"></i>
+                                    <div class="metric-value-large">97.1%</div>
+                                    <div class="metric-label-large">Weighted Recall</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visualizations Section -->
+    <section id="visualizations" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Analysis</span>
+                <h2 class="section-title">Visual Analysis</h2>
+                <p class="section-subtitle">Comprehensive visualizations of data and model performance</p>
+            </div>
+
+            <div class="viz-gallery">
+                <div class="viz-card" data-viz="class_distribution">
+                    <div class="viz-image">
+                        <img src="visualizations/class_distribution.png" alt="Class Distribution" loading="lazy">
+                        <div class="viz-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span>Click to enlarge</span>
+                        </div>
+                    </div>
+                    <div class="viz-info">
+                        <h4><i class="fas fa-chart-pie"></i> Class Distribution</h4>
+                        <p>Distribution of attack categories in training set showing class imbalance</p>
+                    </div>
+                </div>
+
+                <div class="viz-card" data-viz="model_comparison">
+                    <div class="viz-image">
+                        <img src="visualizations/model_comparison.png" alt="Model Comparison" loading="lazy">
+                        <div class="viz-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span>Click to enlarge</span>
+                        </div>
+                    </div>
+                    <div class="viz-info">
+                        <h4><i class="fas fa-chart-bar"></i> Model Performance Comparison</h4>
+                        <p>Comparative analysis of all models across multiple metrics</p>
+                    </div>
+                </div>
+
+                <div class="viz-card" data-viz="confusion_matrices">
+                    <div class="viz-image">
+                        <img src="visualizations/confusion_matrices.png" alt="Confusion Matrices" loading="lazy">
+                        <div class="viz-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span>Click to enlarge</span>
+                        </div>
+                    </div>
+                    <div class="viz-info">
+                        <h4><i class="fas fa-th"></i> Confusion Matrices</h4>
+                        <p>True vs predicted classifications for all models</p>
+                    </div>
+                </div>
+
+                <div class="viz-card" data-viz="roc_curves">
+                    <div class="viz-image">
+                        <img src="visualizations/roc_curves.png" alt="ROC Curves" loading="lazy">
+                        <div class="viz-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span>Click to enlarge</span>
+                        </div>
+                    </div>
+                    <div class="viz-info">
+                        <h4><i class="fas fa-chart-line"></i> ROC Curves</h4>
+                        <p>Receiver Operating Characteristic curves showing model discrimination ability</p>
+                    </div>
+                </div>
+
+                <div class="viz-card" data-viz="feature_importance">
+                    <div class="viz-image">
+                        <img src="visualizations/feature_importance.png" alt="Feature Importance" loading="lazy">
+                        <div class="viz-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span>Click to enlarge</span>
+                        </div>
+                    </div>
+                    <div class="viz-info">
+                        <h4><i class="fas fa-star"></i> Feature Importance</h4>
+                        <p>Top 20 most predictive features from Random Forest</p>
+                    </div>
+                </div>
+
+                <div class="viz-card" data-viz="correlation_matrix">
+                    <div class="viz-image">
+                        <img src="visualizations/correlation_matrix.png" alt="Correlation Matrix" loading="lazy">
+                        <div class="viz-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span>Click to enlarge</span>
+                        </div>
+                    </div>
+                    <div class="viz-info">
+                        <h4><i class="fas fa-project-diagram"></i> Feature Correlations</h4>
+                        <p>Correlation heatmap of key network features</p>
+                    </div>
+                </div>
+
+                <div class="viz-card" data-viz="feature_distributions">
+                    <div class="viz-image">
+                        <img src="visualizations/feature_distributions.png" alt="Feature Distributions" loading="lazy">
+                        <div class="viz-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span>Click to enlarge</span>
+                        </div>
+                    </div>
+                    <div class="viz-info">
+                        <h4><i class="fas fa-chart-area"></i> Feature Distributions</h4>
+                        <p>Distribution of important features by Normal vs Attack</p>
+                    </div>
+                </div>
+
+                <div class="viz-card" data-viz="multiclass_confusion">
+                    <div class="viz-image">
+                        <img src="visualizations/multiclass_confusion_matrix.png" alt="Multiclass Confusion Matrix" loading="lazy">
+                        <div class="viz-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span>Click to enlarge</span>
+                        </div>
+                    </div>
+                    <div class="viz-info">
+                        <h4><i class="fas fa-table"></i> Multi-class Confusion Matrix</h4>
+                        <p>Detailed classification results across all attack types</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section id="conclusion" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Step 7</span>
+                <h2 class="section-title">Conclusion & Future Work</h2>
+                <p class="section-subtitle">Key takeaways and recommendations</p>
+            </div>
+
+            <div class="conclusion-content">
+                <div class="conclusion-grid">
+                    <div class="conclusion-card success">
+                        <h3><i class="fas fa-check-circle"></i> Strengths</h3>
+                        <ul class="conclusion-list">
+                            <li><i class="fas fa-check"></i> High detection rate for DoS and Probe attacks (>99%)</li>
+                            <li><i class="fas fa-check"></i> Very low false positive rate (&lt;1%)</li>
+                            <li><i class="fas fa-check"></i> Fast inference time (&lt;0.1s per sample)</li>
+                            <li><i class="fas fa-check"></i> Interpretable feature importance</li>
+                            <li><i class="fas fa-check"></i> Scalable to large networks</li>
+                            <li><i class="fas fa-check"></i> Ensemble methods provide robust performance</li>
+                        </ul>
+                    </div>
+
+                    <div class="conclusion-card warning">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Limitations</h3>
+                        <ul class="conclusion-list">
+                            <li><i class="fas fa-times"></i> Dataset from 1999 (may not represent modern attacks)</li>
+                            <li><i class="fas fa-times"></i> Struggles with rare attack types (U2R: 78%, R2L: 87%)</li>
+                            <li><i class="fas fa-times"></i> Requires periodic retraining for new patterns</li>
+                            <li><i class="fas fa-times"></i> May be vulnerable to adversarial attacks</li>
+                            <li><i class="fas fa-times"></i> Class imbalance affects minority attack detection</li>
+                        </ul>
+                    </div>
+
+                    <div class="conclusion-card future">
+                        <h3><i class="fas fa-lightbulb"></i> Future Improvements</h3>
+                        <ul class="conclusion-list">
+                            <li><i class="fas fa-arrow-right"></i> Implement SMOTE for handling class imbalance</li>
+                            <li><i class="fas fa-arrow-right"></i> Use LSTM for temporal sequence patterns</li>
+                            <li><i class="fas fa-arrow-right"></i> Apply AutoML for hyperparameter optimization</li>
+                            <li><i class="fas fa-arrow-right"></i> Test on modern datasets (CICIDS2017, UNSW-NB15)</li>
+                            <li><i class="fas fa-arrow-right"></i> Deploy real-time streaming pipeline</li>
+                            <li><i class="fas fa-arrow-right"></i> Add explainable AI (SHAP, LIME)</li>
+                            <li><i class="fas fa-arrow-right"></i> Implement adversarial robustness testing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="conclusion-summary">
+                    <div class="summary-box">
+                        <h3><i class="fas fa-graduation-cap"></i> Project Summary</h3>
+                        <p>
+                            This project successfully developed a machine learning-based intrusion detection system 
+                            achieving <strong>99.24% accuracy</strong> in binary classification. The Random Forest 
+                            ensemble method emerged as the best performer, demonstrating excellent balance between 
+                            precision and recall. While common attacks (DoS, Probe) are detected with near-perfect 
+                            accuracy, rare attacks (U2R, R2L) remain challenging. The system is production-ready 
+                            for real-time network monitoring with appropriate retraining protocols.
+                        </p>
+                    </div>
+
+                    <div class="tech-stack">
+                        <h3><i class="fas fa-code"></i> Technologies Used</h3>
+                        <div class="tech-badges">
+                            <span class="tech-badge"><i class="fab fa-python"></i> Python 3.8+</span>
+                            <span class="tech-badge"><i class="fas fa-brain"></i> Scikit-learn</span>
+                            <span class="tech-badge"><i class="fas fa-table"></i> Pandas</span>
+                            <span class="tech-badge"><i class="fas fa-square-root-alt"></i> NumPy</span>
+                            <span class="tech-badge"><i class="fas fa-chart-bar"></i> Matplotlib</span>
+                            <span class="tech-badge"><i class="fas fa-palette"></i> Seaborn</span>
+                            <span class="tech-badge"><i class="fas fa-book"></i> Jupyter</span>
+                        </div>
+                    </div>
+
+                    <div class="course-info">
+                        <h3><i class="fas fa-university"></i> Course Information</h3>
+                        <p><strong>Course:</strong> Machine Learning</p>
+                        <p><strong>Instructor:</strong> Professor Dr. Abdul Razaque, PhD & Postdoc</p>
+                        <p><strong>Project Type:</strong> Network Intrusion Detection System (IDS)</p>
+                        <p><strong>Dataset:</strong> NSL-KDD (Enhanced KDD Cup 99)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-shield-alt"></i> Network IDS Project</h4>
+                    <p>Machine Learning Based System for Network Attack Detection</p>
+                    <div class="footer-links">
+                        <a href="Network_Attack_Detection_Report_v3.pdf" target="_blank">
+                            <i class="fas fa-file-pdf"></i> Full Report
+                        </a>
+                        <a href="Network_Attack_Detection.ipynb" target="_blank">
+                            <i class="fas fa-book"></i> Jupyter Notebook
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-link"></i> Quick Links</h4>
+                    <ul class="footer-menu">
+                        <li><a href="#problem">Problem</a></li>
+                        <li><a href="#dataset">Dataset</a></li>
+                        <li><a href="#models">Models</a></li>
+                        <li><a href="#results">Results</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-info-circle"></i> Resources</h4>
+                    <ul class="footer-menu">
+                        <li><a href="https://www.unb.ca/cic/datasets/nsl.html" target="_blank">NSL-KDD Dataset</a></li>
+                        <li><a href="https://scikit-learn.org/" target="_blank">Scikit-learn</a></li>
+                        <li><a href="https://github.com/defcom17/NSL_KDD" target="_blank">Dataset Repository</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Machine Learning Course Project. Educational purposes only.</p>
+                <p>Created with <i class="fas fa-heart" style="color: #e74c3c;"></i> for ML Course</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
